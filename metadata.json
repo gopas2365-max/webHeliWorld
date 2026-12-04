@@ -1,0 +1,6 @@
+{
+  "name": "HeliWorld",
+  "description": "Официальный портал политического Minecraft-проекта HeliWorld: статус сервера, сезоны, донат-привилегии, правила и поддержка.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

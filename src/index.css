@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F4F4F5;
+  --border-hairline: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.2);
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --season-accent: #B48224;
+  --season-accent-fg: #9A6B16;
+  --season-tint: rgba(212, 168, 83, 0.12);
+}
+
+.dark {
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-elevated: #16161A;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --season-accent: #D4A853;
+  --season-accent-fg: #D4A853;
+  --season-tint: rgba(212, 168, 83, 0.14);
+}
+
+/* Seasonal Accent Palettes */
+[data-season="newyear"] {
+  --season-accent: #0284C7;
+  --season-accent-fg: #0369A1;
+  --season-tint: rgba(56, 189, 248, 0.14);
+}
+.dark[data-season="newyear"] {
+  --season-accent: #38BDF8;
+  --season-accent-fg: #7DD3FC;
+  --season-tint: rgba(56, 189, 248, 0.15);
+}
+
+[data-season="halloween"] {
+  --season-accent: #EA580C;
+  --season-accent-fg: #C2410C;
+  --season-tint: rgba(249, 115, 22, 0.14);
+}
+.dark[data-season="halloween"] {
+  --season-accent: #FB923C;
+  --season-accent-fg: #FB923C;
+  --season-tint: rgba(249, 115, 22, 0.16);
+}
+
+[data-season="summer"] {
+  --season-accent: #D97706;
+  --season-accent-fg: #B45309;
+  --season-tint: rgba(245, 158, 11, 0.14);
+}
+.dark[data-season="summer"] {
+  --season-accent: #FBBF24;
+  --season-accent-fg: #FCD34D;
+  --season-tint: rgba(251, 191, 36, 0.14);
+}
+
+[data-season="spring"] {
+  --season-accent: #DB2777;
+  --season-accent-fg: #BE185D;
+  --season-tint: rgba(244, 114, 182, 0.14);
+}
+.dark[data-season="spring"] {
+  --season-accent: #F472B6;
+  --season-accent-fg: #F9A8D4;
+  --season-tint: rgba(244, 114, 182, 0.15);
+}
+
+[data-season="autumn"] {
+  --season-accent: #C2410C;
+  --season-accent-fg: #9A3412;
+  --season-tint: rgba(234, 88, 12, 0.14);
+}
+.dark[data-season="autumn"] {
+  --season-accent: #F97316;
+  --season-accent-fg: #FDBA74;
+  --season-tint: rgba(234, 88, 12, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display-ui {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono-ui {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editor-sans {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.font-editor-display {
+  font-family: "Oswald", "Manrope", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-editor-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-editor-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
